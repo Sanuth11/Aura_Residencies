@@ -13,6 +13,7 @@
     "nodemailer": "^6.9.16"
   },
   "devDependencies": {
+    "@types/bun": "^1.4.5",
     "@types/nodemailer": "^6.4.17"
   }
 }
