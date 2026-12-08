@@ -42,7 +42,15 @@ setInterval(() => {
 }, 60_000).unref();
 
 const app = new Elysia()
-  .use(cors({ origin, methods: ['GET', 'POST'], allowedHeaders: ['Content-Type'] }))
+  .use(cors({
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'https://aura-residencies.vercel.app',
+  ],
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type'],
+}))
   .get('/health', () => ({ ok: true, service: 'aura-api' }))
   .post('/api/viewings', async ({ body, request, set }) => {
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
