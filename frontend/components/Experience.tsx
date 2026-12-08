@@ -3,7 +3,17 @@ import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Compass, Home, Mail, Menu, MoveUpRight, Phone, Rotate3D, X } from 'lucide-react';
 
-const API_BASE_URL=(process.env.NEXT_PUBLIC_API_URL || 'https://aura-residencies.onrender.com').replace(/\/+$/, '');
+const DEFAULT_API_BASE_URL = 'https://aura-residencies.onrender.com';
+const configuredApiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_BASE_URL).trim();
+const pointsToLocalApi = /^https?:\/\/(?:localhost|127(?:\.\d{1,3}){3}|\[::1\])(?::\d+)?(?:\/|$)/i.test(configuredApiBaseUrl);
+if (process.env.NODE_ENV === 'production' && pointsToLocalApi) {
+ console.warn('[config] NEXT_PUBLIC_API_URL points to localhost; using the deployed API instead.');
+}
+const API_BASE_URL = (
+ process.env.NODE_ENV === 'production' && pointsToLocalApi
+  ? DEFAULT_API_BASE_URL
+  : configuredApiBaseUrl
+).replace(/\/+$/, '');
 const BuildingScene = dynamic(() => import('./BuildingScene'), { ssr: false, loading: () => <div className="scene-loading">Preparing the 3D residence…</div> });
 type Apartment = { id:string; type:string; area:number; beds:number; baths:number; balconies:number; available:boolean; price:string };
 const apartments: Apartment[] = [
