@@ -2,8 +2,8 @@
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Compass, Home, Mail, Menu, MoveUpRight, Phone, Rotate3D, X } from 'lucide-react';
-import { useWebGLAvailability } from './useWebGLAvailability';
 
+const API_BASE_URL=(process.env.NEXT_PUBLIC_API_URL || 'https://aura-residencies.onrender.com').replace(/\/+$/, '');
 const BuildingScene = dynamic(() => import('./BuildingScene'), { ssr: false, loading: () => <div className="scene-loading">Preparing the 3D residence…</div> });
 type Apartment = { id:string; type:string; area:number; beds:number; baths:number; balconies:number; available:boolean; price:string };
 const apartments: Apartment[] = [
@@ -16,8 +16,7 @@ const floorLabels = ['Level 16','Level 15','Level 14','Level 13','Level 12','Lev
 const PanoramaViewer = dynamic(() => import('./PanoramaViewer'), { ssr: false });
 function Panorama({ room }: {room:'living'|'bedroom'}) {
  const src = room === 'living' ? '/living-panorama.svg' : '/bedroom-panorama.svg';
- const webGLAvailable = useWebGLAvailability();
- return <div className="panorama"><PanoramaViewer src={src}/><div className="pano-overlay"><span>{webGLAvailable && <><Rotate3D size={15}/> DRAG TO LOOK AROUND</>}{webGLAvailable === false && 'STATIC ROOM VIEW'}</span><span>360° ROOM VIEW</span></div></div>;
+ return <div className="panorama"><PanoramaViewer src={src}/><div className="pano-overlay"><span><Rotate3D size={15}/> DRAG TO LOOK AROUND</span><span>360° ROOM VIEW</span></div></div>;
 }
 function FloorPlan() {
  return <div className="plan-wrap"><img src="/apartment-plan.svg" alt="Schematic apartment floor plan with labelled living, kitchen, bedrooms and bathrooms" /></div>;
@@ -37,7 +36,7 @@ export default function Experience() {
    const formElement=e.currentTarget; const form=new FormData(formElement);
    const payload=Object.fromEntries(form.entries());
    try {
-     const res=await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/api/viewings`,{
+     const res=await fetch(`${API_BASE_URL}/api/viewings`,{
        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
      });
      const data=await res.json();
