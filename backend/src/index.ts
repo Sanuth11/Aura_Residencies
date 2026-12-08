@@ -3,11 +3,18 @@ import { cors } from '@elysiajs/cors';
 import nodemailer from 'nodemailer';
 
 const port = Number(process.env.PORT || 3001);
-const allowedOrigins = [
-  'http://localhost:3000',
-  'http://localhost:5173',
-  'https://aura-residencies.vercel.app',
-];
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'https://aura-residencies.vercel.app')
+  .split(',')
+  .map((origin) => new URL(origin.trim()).origin);
+const smtpPort = Number(process.env.SMTP_PORT || 465);
+const configuredSmtpSecure = process.env.SMTP_SECURE?.trim().toLowerCase();
+if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
+  throw new Error('SMTP_PORT must be a valid port number.');
+}
+if (configuredSmtpSecure && !['true', 'false'].includes(configuredSmtpSecure)) {
+  throw new Error('SMTP_SECURE must be either true or false.');
+}
+const smtpSecure = configuredSmtpSecure ? configuredSmtpSecure === 'true' : smtpPort === 465;
 
 const required = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'CONTACT_TO'];
 const missing = required.filter((key) => !process.env[key]);
@@ -17,8 +24,8 @@ if (missing.length) {
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 465),
-  secure: (process.env.SMTP_SECURE || 'true').toLowerCase() === 'true',
+  port: smtpPort,
+  secure: smtpSecure,
   auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   connectionTimeout: 12_000,
   greetingTimeout: 12_000,
@@ -43,14 +50,10 @@ setInterval(() => {
 
 const app = new Elysia()
   .use(cors({
-  origin: [
-    'http://localhost:3000',
-    'http://localhost:5173',
-    'https://aura-residencies.vercel.app',
-  ],
-  methods: ['GET', 'POST', 'OPTIONS'],
-  allowedHeaders: ['Content-Type'],
-}))
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type'],
+  }))
   .get('/health', () => ({ ok: true, service: 'aura-api' }))
   .post('/api/viewings', async ({ body, request, set }) => {
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';

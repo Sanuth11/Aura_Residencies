@@ -27,7 +27,7 @@ cp .env.example .env
 bun install
 bun run dev
 ```
-The deployed backend is `https://aura-residencies.onrender.com`. For local backend development, it defaults to `http://localhost:3001`.
+The production frontend is `https://aura-residencies.vercel.app/` and the backend is `https://aura-residencies.onrender.com/`. For local backend development, it defaults to `http://localhost:3001`.
 
 ### 2. Frontend
 In a second terminal:
@@ -43,7 +43,7 @@ Open http://localhost:3000.
 1. Enable 2-Step Verification on the Google account.
 2. Create an App Password in Google Account security settings.
 3. Put the generated password in `backend/.env` as `SMTP_PASS`.
-4. Use `smtp.gmail.com`, port `465`, and `SMTP_SECURE=true`.
+4. Use `smtp.gmail.com`. Port `465` uses `SMTP_SECURE=true`; port `587` uses `SMTP_SECURE=false`. If `SMTP_SECURE` is omitted, the backend selects the appropriate setting from the port.
 5. `SMTP_USER` is the sending Gmail address. `CONTACT_TO` is the destination inbox.
 
 Never put SMTP credentials in the Next.js frontend. The browser only calls the Elysia API.
@@ -61,6 +61,19 @@ Never put SMTP credentials in the Next.js frontend. The browser only calls the E
 - `NEXT_PUBLIC_API_URL`: backend base URL, default `https://aura-residencies.onrender.com`
 
 `.env`, `.env.local`, secrets and build outputs are ignored by Git. `.env.example` files contain placeholders only.
+
+## Deployment settings
+
+### Vercel
+- Set the project root to `frontend`.
+- Set `NEXT_PUBLIC_API_URL=https://aura-residencies.onrender.com`.
+- Redeploy after changing this variable; Next.js embeds it during the build.
+
+### Render
+- Set the service root to `backend`, use `bun install --frozen-lockfile` as the build command, and `bun run start` as the start command.
+- Set `FRONTEND_ORIGIN=https://aura-residencies.vercel.app` (no trailing slash).
+- Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `CONTACT_TO`; use the port/security pairing above. Render supplies `PORT`.
+- Verify the service is responding at `https://aura-residencies.onrender.com/health`.
 
 ## Project structure
 ```text
