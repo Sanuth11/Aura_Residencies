@@ -6,6 +6,7 @@ const port = Number(process.env.PORT || 3001);
 const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'https://aura-residencies.vercel.app')
   .split(',')
   .map((origin) => new URL(origin.trim()).origin);
+const vercelPreviewOrigin = /^https:\/\/aura-residencies-[a-z0-9-]+\.vercel\.app$/;
 const smtpPort = Number(process.env.SMTP_PORT || 465);
 const configuredSmtpSecure = process.env.SMTP_SECURE?.trim().toLowerCase();
 if (!Number.isInteger(smtpPort) || smtpPort < 1 || smtpPort > 65535) {
@@ -50,7 +51,7 @@ setInterval(() => {
 
 const app = new Elysia()
   .use(cors({
-    origin: allowedOrigins,
+    origin: [...allowedOrigins, vercelPreviewOrigin],
     methods: ['GET', 'POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
   }))

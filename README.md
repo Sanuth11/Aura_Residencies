@@ -72,6 +72,7 @@ Never put SMTP credentials in the Next.js frontend. The browser only calls the E
 ### Render
 - Set the service root to `backend`, use `bun install --frozen-lockfile` as the build command, and `bun run start` as the start command.
 - Set `FRONTEND_ORIGIN=https://aura-residencies.vercel.app` (no trailing slash).
+- Vercel preview URLs for this project (`https://aura-residencies-*.vercel.app`) are also allowed for preview testing.
 - Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `CONTACT_TO`; use the port/security pairing above. Render supplies `PORT`.
 - Verify the service is responding at `https://aura-residencies.onrender.com/health`.
 
