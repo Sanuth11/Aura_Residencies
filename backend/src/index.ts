@@ -3,7 +3,11 @@ import { cors } from '@elysiajs/cors';
 import nodemailer from 'nodemailer';
 
 const port = Number(process.env.PORT || 3001);
-const origin = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'https://aura-residencies.vercel.app',
+];
 
 const required = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'CONTACT_TO'];
 const missing = required.filter((key) => !process.env[key]);
