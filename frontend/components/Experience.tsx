@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Compass, Home, Mail, Menu, MoveUpRight, Phone, Rotate3D, X } from 'lucide-react';
+import { useWebGLAvailability } from './useWebGLAvailability';
 
 const API_BASE_URL=(process.env.NEXT_PUBLIC_API_URL || 'https://aura-residencies.onrender.com').replace(/\/+$/, '');
 const BuildingScene = dynamic(() => import('./BuildingScene'), { ssr: false, loading: () => <div className="scene-loading">Preparing the 3D residence…</div> });
@@ -16,7 +17,8 @@ const floorLabels = ['Level 16','Level 15','Level 14','Level 13','Level 12','Lev
 const PanoramaViewer = dynamic(() => import('./PanoramaViewer'), { ssr: false });
 function Panorama({ room }: {room:'living'|'bedroom'}) {
  const src = room === 'living' ? '/living-panorama.svg' : '/bedroom-panorama.svg';
- return <div className="panorama"><PanoramaViewer src={src}/><div className="pano-overlay"><span><Rotate3D size={15}/> DRAG TO LOOK AROUND</span><span>360° ROOM VIEW</span></div></div>;
+ const webGLAvailable = useWebGLAvailability();
+ return <div className="panorama"><PanoramaViewer src={src}/><div className="pano-overlay"><span>{webGLAvailable && <><Rotate3D size={15}/> DRAG TO LOOK AROUND</>}{webGLAvailable === false && 'STATIC ROOM VIEW'}</span><span>360° ROOM VIEW</span></div></div>;
 }
 function FloorPlan() {
  return <div className="plan-wrap"><img src="/apartment-plan.svg" alt="Schematic apartment floor plan with labelled living, kitchen, bedrooms and bathrooms" /></div>;

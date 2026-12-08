@@ -2,6 +2,8 @@
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, Float, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
+import styles from './WebGLFallback.module.css';
+import { useWebGLAvailability } from './useWebGLAvailability';
 
 function Tower({ position, floors, selectedFloor, onSelect }: {
   position: [number, number, number]; floors: number; selectedFloor: number | null;
@@ -59,6 +61,31 @@ function Landscape() {
   </group>;
 }
 export default function BuildingScene({ selectedFloor, onSelect }: { selectedFloor: number | null; onSelect: (floor:number)=>void }) {
+  const webGLAvailable = useWebGLAvailability();
+
+  if (webGLAvailable === null) return <div className="scene-loading">Preparing the 3D residence…</div>;
+  if (!webGLAvailable) {
+    return <div className={styles.buildingFallback} role="group" aria-label="Select a floor in the building model">
+      {[16, 13].map((floors, towerIndex) => (
+        <div className={styles.tower} key={towerIndex}>
+          {Array.from({ length: floors }, (_, index) => {
+            const level = index + 1;
+            return <button
+              aria-label={`Select level ${level}`}
+              aria-pressed={selectedFloor === level}
+              className={`${styles.floor} ${selectedFloor === level ? styles.floorSelected : ''}`}
+              key={level}
+              onClick={() => onSelect(level)}
+              type="button"
+            >
+              {level}
+            </button>;
+          })}
+        </div>
+      ))}
+    </div>;
+  }
+
   return <Canvas shadows camera={{ position:[7,5.2,8], fov:34 }} dpr={[1,1.7]}>
     <color attach="background" args={['#e9e6de']} />
     <ambientLight intensity={1.15} />

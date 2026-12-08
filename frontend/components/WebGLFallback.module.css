@@ -1,0 +1,41 @@
+.buildingFallback {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 48px);
+  padding: 24px;
+  background: radial-gradient(ellipse at 60% 45%, #f7f5ef 0, #e9e6de 68%);
+}
+
+.tower {
+  display: flex;
+  flex-direction: column-reverse;
+  width: clamp(72px, 10vw, 140px);
+  padding: 5px;
+  border: 1px solid #aaa99f;
+  background: #d8d2c6;
+  box-shadow: 12px 16px 28px #202a281f;
+}
+
+.floor {
+  min-height: 15px;
+  border: 0;
+  border-bottom: 1px solid #f4f2ec;
+  background: #7e9a9a;
+  color: #202a28;
+  font-size: clamp(7px, 0.7vw, 10px);
+}
+
+.floor:hover,
+.floorSelected {
+  background: #d5ad70;
+}
+
+.panoramaFallback {
+  position: absolute;
+  inset: 0;
+  background-color: #c9c6ba;
+  background-position: center;
+  background-size: cover;
+}
