@@ -27,7 +27,7 @@ cp .env.example .env
 bun install
 bun run dev
 ```
-The deployed backend is `https://aura-residencies.onrender.com`. For local backend development, it defaults to `http://localhost:3001`.
+Backend defaults to `http://localhost:3001`.
 
 ### 2. Frontend
 In a second terminal:
@@ -58,7 +58,7 @@ Never put SMTP credentials in the Next.js frontend. The browser only calls the E
 - `MAIL_FROM`: optional sender label/address; defaults to SMTP_USER
 
 ### Frontend (`frontend/.env.local`)
-- `NEXT_PUBLIC_API_URL`: backend base URL, default `https://aura-residencies.onrender.com`
+- `NEXT_PUBLIC_API_URL`: backend base URL, default `http://localhost:3001`
 
 `.env`, `.env.local`, secrets and build outputs are ignored by Git. `.env.example` files contain placeholders only.
 

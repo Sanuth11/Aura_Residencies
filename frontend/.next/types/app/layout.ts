@@ -1,4 +1,4 @@
-// File: C:\Users\Sanut\Downloads\Aura Resdiencies Project\aura-residences\frontend\app\layout.tsx
+// File: C:\Users\Sanut\Downloads\aurelia-residences-project\aurelia-residences\frontend\app\layout.tsx
 import * as entry from '../../../app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
