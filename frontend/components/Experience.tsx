@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Compass, Home, Mail, Menu, MoveUpRight, Phone, Rotate3D, X } from 'lucide-react';
 
+const API_BASE_URL=(process.env.NEXT_PUBLIC_API_URL || 'https://aura-residencies.onrender.com').replace(/\/+$/, '');
 const BuildingScene = dynamic(() => import('./BuildingScene'), { ssr: false, loading: () => <div className="scene-loading">Preparing the 3D residence…</div> });
 type Apartment = { id:string; type:string; area:number; beds:number; baths:number; balconies:number; available:boolean; price:string };
 const apartments: Apartment[] = [
@@ -35,7 +36,7 @@ export default function Experience() {
    const formElement=e.currentTarget; const form=new FormData(formElement);
    const payload=Object.fromEntries(form.entries());
    try {
-     const res=await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/api/viewings`,{
+     const res=await fetch(`${API_BASE_URL}/api/viewings`,{
        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
      });
      const data=await res.json();
